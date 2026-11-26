@@ -41,15 +41,25 @@ There is a BOM in the documents folder with manufacturer and Digikey part number
 
 The assembly steps I used are:
 - Mount the 24-SSOP transceiver. The silk-screened triangle indicates pin 1. After soldering inspect the pins to ensure there are no solder bridges and each pin is in contact with its pad. You want to see a fillet of solder between each pin and its pad - if there isn't a fillet then it is likely a cold joint. If you have a solder bridge then you can reheat the bridging solder and use a cotton swab dipped in flux to wipe off the excess solder.
+
 ![U1 transceiver](./images/image01.png)
+
 - Mount the mini-USB connector. Dry mount the connector first to ensure that the leads contact the pads and adjust the leads if they don't. Use clamping tweezers to hold the connector to the board while soldering. As the solder melts, this will ensure that the leads remain in contact with the pads and the registration pins seat fully. Then, use the Weller to solder the shield pads.
+
 ![CN1 connector](./images/image02.png)
+
 - Mount the front passives. Ensure the correct polarity for the tantalum capacitor C1. The silk-screened line indicates the positive anode end.
+
 ![front side](./images/image03.png)
+
 - Mount the back passives.
+
 ![back side](./images/image04.png)
+
 - Replace pins 1 and 9 on each 9-pin SMD pin connector header with pins from the THT pin connector header. Ensure all the SMD pins are level and in contact with the plastic header.
+
 ![pin headers](./images/image05.png)
+
 - Make sure the through holes for the pin connector header are clear. Mount the pin connector headers by first soldering the SMD pins. Then, use the Weller to solder the through-hole pins.
 
 The FT240X requires programming CBUS5 to enable PWREN# functionality. The program FT\_PROG performs this programming and is available from the FTDI website. For use in John's boards this is not required since John's designs do not use PWREN# and by default the pin is configured as a VBUS\_sense input with John's designs pulling this pin high.
