@@ -77,7 +77,7 @@ When you first plug in the converter to USB, Windows should search for drivers a
 
 On Windows 7 (old PC, I know, long story) it should install both a USB Serial Converter Driver and a USB Serial Port Driver, and a serial COM port should show up in Device Manager.
 
-If Windows does not install both drivers, or a serial COM port doesn't show up, program the converter using FT\\_PROG especially noting the selection of VCP as the driver. Then, uninstall whatever driver Windows selected (usually just the USB Serial Converter Driver) by selecting the converter in Device Manager and right-clicking uninstall, and unplug, and the re-plug-in the converter. The VCP driver creates the serial port.
+If Windows does not install both drivers, or a serial COM port doesn't show up, program the converter using FT\_PROG especially noting the selection of VCP as the driver. Then, uninstall whatever driver Windows selected (usually just the USB Serial Converter Driver) by selecting the converter in Device Manager and right-clicking uninstall, and unplug, and the re-plug-in the converter. The VCP driver creates the serial port.
 
 Note that you can use a bit of wire-wrap wire to connect pin 9 to pin 8 to enable the bus-powered mode. This allows you to program the firmware with the converter standalone and just connected to the PC with a USB cable.
 
