@@ -6,9 +6,11 @@
 
 This is an FT240X-based parallel to USB converter intended as an option for John Monahan's S-100 bus computer boards.
 
-The FT240X is FTDI's 5V-tolerant parallel to USB transceiver so it is not quite a drop-in for FT240X designs.
+Revision A is the first and only version. The files in the directory as\_manufactured are what I sent to the board manufacturer and should be the same as the files in the gerber directory.
 
-5V-tolerant means even though the I/O is 3.3V CMOS logic, the I/O pins can be driven by 5V logic. On output the I/O pins drive to approximately 2.6V, which is above the 2.4V level the TTL "HIGH" signals. So, it is compatible with most TTL designs.
+The FT240X is FTDI's 5V-tolerant parallel to USB transceiver so it is not quite a drop-in for FT245R designs.
+
+5V-tolerant means even though the I/O is 3.3V CMOS logic, the I/O pins can be driven by 5V logic. On output the I/O pins drive to approximately 2.6V, which is above the 2.4V level for TTL "HIGH" signals. So, it is compatible with most TTL designs. I have tested using John Monahan's Z80 SBC S-100 bus board.
 
 The converter has three power pins:
 - PORTVCC (pin 9) - 5V from the USB bus. Can be connected to EXTVCC to be "bus-powered".
@@ -40,7 +42,7 @@ There is a BOM in the documents folder with manufacturer and Digikey part number
 ### Assembly Steps
 
 The assembly steps I used are:
-- Mount the 24-SSOP transceiver. The silk-screened triangle indicates pin 1. After soldering inspect the pins to ensure there are no solder bridges and each pin is in contact with its pad. You want to see a fillet of solder between each pin and its pad - if there isn't a fillet then it is likely a cold joint. If you have a solder bridge then you can reheat the bridging solder and use a cotton swab dipped in flux to wipe off the excess solder.
+- Mount the 24-SSOP transceiver. The silk-screened triangle indicates pin 1. After soldering inspect the pins to ensure there are no solder bridges and each pin is in contact with its pad. You want to see a fillet of solder between each pin and its pad - if there isn't a fillet then it is likely a cold joint. If you have a solder bridge then you can reheat the bridging solder and use a cotton swab dipped in flux to wipe off the excess.
 
 ![U1 transceiver](./images/image01.png)
 
@@ -62,7 +64,22 @@ The assembly steps I used are:
 
 - Make sure the through holes for the pin connector header are clear. Mount the pin connector headers by first soldering the SMD pins. Then, use the Weller to solder the through-hole pins.
 
-The FT240X requires programming CBUS5 to enable PWREN# functionality. The program FT\_PROG performs this programming and is available from the FTDI website. For use in John's boards this is not required since John's designs do not use PWREN# and by default the pin is configured as a VBUS\_sense input with John's designs pulling this pin high.
+### Programming
+
+The program FT\_PROG is available from the FTDI website and is used to configure the FT240X firmware. I programmed the following values:
+- FT\_EEPROM > Hardware Specific > Port A > Driver - select VCP
+- FT\_EEPROM > Hardware Specific > CBUS Signal > C5 - select PWREN\#
+- FT\_EEPROM > Hardware Specific > CBUS Signal > C6 - select Tristate
+- FT\_EEPROM > Hardware Specific > IO Pins > DBUS - select Slow Slew, 8mA, Schmitt
+- FT\_EEPROM > Hardware Specific > IO Pins > CBUS - select Slow Slew, 8mA, Schmitt
+
+When you first plug in the converter to USB, Windows should search for drivers and automatically select the correct one.
+
+On Windows 7 (old PC, I know, long story) it should install both a USB Serial Converter Driver and a USB Serial Port Driver, and a serial COM port should show up in Device Manager.
+
+If Windows does not install both drivers, or a serial COM port doesn't show up, program the converter using FT\_ProG especially noting the selection of VCP as the driver. Then, uninstall whatever driver Windows selected (usually just the USB Serial Converter Driver) by selkecting the converter in Device Manager and right-clicking uninstall, and unplug, and the re-plug-in the converter. The VCP driver creates the serial port.
+
+Note that you can use a bit of wire-wrap wire to connect pin 9 to pin 8 to enable the bus-powered mode. This allows you to program the firmware with the converter standalone and just connected to the PC with a USB cable.
 
 ### License Notes
 
